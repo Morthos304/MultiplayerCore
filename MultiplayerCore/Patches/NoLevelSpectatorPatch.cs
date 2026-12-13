@@ -30,8 +30,8 @@ namespace MultiplayerCore.Patches
 
 			if (_playersDataModel == null || _mpBeatmapLevelProvider == null)
 			{
-				Plugin.Logger.Critical($"Missing custom MpPlayersDataModel or MpBeatmapLevelProvider, cannot continue, returning...");
-				return false;
+				Plugin.Logger.Debug($"Missing custom MpPlayersDataModel or MpBeatmapLevelProvider, falling back to original StartMultiplayerLevel.");
+				return true;
 			}
 
 			var levelHash = Utilities.HashForLevelID(gameplaySetupData.beatmapKey.levelId);

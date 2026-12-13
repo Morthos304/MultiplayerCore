@@ -36,7 +36,7 @@ namespace MultiplayerCore.Patches
                     {
 						Plugin.Logger.Trace($"Callvirt method: {codes[i + 1].operand}");
 						Plugin.Logger.Trace("Patched EntitlementChecker prefab");
-                        CodeInstruction newCode = new CodeInstruction(OpCodes.Callvirt, _entitlementCheckerAttacher);
+                        CodeInstruction newCode = new CodeInstruction(OpCodes.Call, _entitlementCheckerAttacher);
                         codes[i + 1] = newCode;
                     }
                 } else if ((i + 2) < codes.Count && codes[i].opcode == OpCodes.Stelem_Ref)
@@ -48,7 +48,7 @@ namespace MultiplayerCore.Patches
 						{
 							Plugin.Logger.Trace($"Callvirt 2 method: {codes[i + 2].operand}");
 							Plugin.Logger.Trace("Patched IGameLiftPlayerSessionProvider");
-							CodeInstruction replaceCode = new CodeInstruction(OpCodes.Callvirt, _sessionProviderAttacher);
+							CodeInstruction replaceCode = new CodeInstruction(OpCodes.Call, _sessionProviderAttacher);
 							codes[i + 2] = replaceCode;
 						}
 					}
@@ -66,7 +66,7 @@ namespace MultiplayerCore.Patches
             return contract.To<MpEntitlementChecker>().FromNewComponentOnRoot();
         }
 
-        private static FromBinderGeneric<CustomPlayerSessionProvider> PlayerSessionProviderAttacher(ConcreteBinderGeneric<GameLiftPlayerSessionProvider> contract)
+        private static FromBinderNonGeneric PlayerSessionProviderAttacher(ConcreteBinderNonGeneric contract)
         {
            return contract.To<CustomPlayerSessionProvider>();
         }

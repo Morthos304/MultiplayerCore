@@ -35,7 +35,7 @@ namespace MultiplayerCore.Patches
 
 		// Old Patch
 		private static readonly MethodInfo _sendAsyncAttacher =
-			SymbolExtensions.GetMethodInfo(() => SendAsync(null!, 0, CancellationToken.None));
+			SymbolExtensions.GetMethodInfo(() => SendAsync(null!, null!, 0, CancellationToken.None));
 
 		private static readonly MethodInfo _sendAsyncMethod = typeof(HttpClient).GetMethod(nameof(HttpClient.SendAsync),
 			new[] { typeof(HttpRequestMessage), typeof(HttpCompletionOption), typeof(CancellationToken) })!;
@@ -60,7 +60,7 @@ namespace MultiplayerCore.Patches
 					if (codes[i].Calls(_sendAsyncMethod))
 					{
 						Plugin.Logger.Trace("Found SendAsync call");
-						var newCode = new CodeInstruction(OpCodes.Callvirt, _sendAsyncAttacher);
+						var newCode = new CodeInstruction(OpCodes.Call, _sendAsyncAttacher);
 						codes[i] = newCode;
 						break;
 					}
@@ -70,7 +70,7 @@ namespace MultiplayerCore.Patches
 			return codes.AsEnumerable();
 		}
 
-		private static Task<HttpResponseMessage> SendAsync(HttpRequestMessage request,
+		private static Task<HttpResponseMessage> SendAsync(HttpClient _, HttpRequestMessage request,
 			HttpCompletionOption completionOption,
 			CancellationToken cancellationToken)
 		{
